@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vital Care Kiosk</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans min-h-screen flex flex-col items-center justify-center">
+
+    <div id="login-card" class="glass p-8 rounded-2xl shadow-xl w-full max-w-md border border-blue-100">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-bold text-blue-600">VitalCare Kiosk</h1>
+            <p class="text-slate-500">Please enter your Patient ID to begin</p>
+        </div>
+        
+        <form id="login-form" class="space-y-4">
+            <input type="text" placeholder="Patient ID / Email" class="w-full p-4 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+            <input type="password" placeholder="Access PIN" class="w-full p-4 border border-slate-200 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none transition">
+            <button type="submit" class="w-full bg-blue-600 text-white py-4 rounded-lg font-semibold hover:bg-blue-700 transition">Access Vitals</button>
+        </form>
+    </div>
+
+    <div id="dashboard" class="hidden w-full max-w-4xl p-6">
+        <header class="flex justify-between items-center mb-8">
+            <h2 class="text-2xl font-bold text-slate-800">Welcome, <span class="text-blue-600">John Doe</span></h2>
+            <button onclick="location.reload()" class="text-slate-400 hover:text-red-500">Logout</button>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-red-500">
+                <p class="text-slate-500 uppercase text-xs font-bold">Heart Rate</p>
+                <h3 class="text-4xl font-black mt-2">72 <span class="text-lg font-normal">BPM</span></h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-blue-500">
+                <p class="text-slate-500 uppercase text-xs font-bold">Blood Pressure</p>
+                <h3 class="text-4xl font-black mt-2">120/80</h3>
+            </div>
+            <div class="bg-white p-6 rounded-xl shadow-sm border-l-4 border-green-500">
+                <p class="text-slate-500 uppercase text-xs font-bold">SpO2</p>
+                <h3 class="text-4xl font-black mt-2">98 <span class="text-lg font-normal">%</span></h3>
+            </div>
+        </div>
+
+        <button class="mt-8 w-full bg-red-100 text-red-600 py-6 rounded-2xl font-bold text-xl border-2 border-red-200 hover:bg-red-200 transition">
+            🚨 EMERGENCY ASSISTANCE
+        </button>
+    </div>
+
+    <script>
+        const loginForm = document.getElementById('login-form');
+        const loginCard = document.getElementById('login-card');
+        const dashboard = document.getElementById('dashboard');
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real app, you'd validate credentials against a database here.
+            loginCard.classList.add('hidden');
+            dashboard.classList.remove('hidden');
+            document.body.classList.replace('justify-center', 'justify-start');
+            document.body.classList.add('pt-12');
+        });
+    </script>
+</body>
+</html>
